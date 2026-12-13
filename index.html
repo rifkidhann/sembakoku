@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir - Sembako ngaab owo</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <h1>Sembako<span>Ku</span></h1>
+                <p>Sistem Kasir & Inventori</p>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Kasir</a></li>
+                    <li><a href="stok.html">Kelola Stok</a></li>
+                    <li><a href="riwayat.html">Riwayat Transaksi</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-grid">
+        <!-- Bagian Kiri: Pencarian & Daftar Produk -->
+        <section class="card product-section">
+            <div class="section-header">
+                <h2>Katalog Produk Sembako</h2>
+                <div class="search-box">
+                    <input type="text" id="searchBarang" placeholder="Cari nama atau kode barang">
+                </div>
+            </div>
+            
+            <div class="product-grid" id="productList">
+                <!-- Dirender otomatis oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- Bagian Kanan: Keranjang & Pembayaran -->
+        <aside class="card cart-section">
+            <h2>Keranjang Belanja</h2>
+            
+            <!-- Form Input Manual / Cepat dengan Validasi -->
+            <form id="formTambahManual" class="manual-form" novalidate>
+                <div class="form-group">
+                    <label for="selectBarang">Pilih Barang:</label>
+                    <select id="selectBarang" required>
+                        <option value="">-- Pilih Produk Sembako --</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inputQty">Jumlah (Qty):</label>
+                        <input type="number" id="inputQty" min="1" value="1" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Tambah</button>
+                </div>
+                <small id="formError" class="error-msg"></small>
+            </form>
+
+            <div class="cart-table-wrapper">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Barang</th>
+                            <th>Qty</th>
+                            <th>Subtotal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cartBody">
+                        <tr><td colspan="4" class="empty-text">Keranjang masih kosong</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-box">
+                <div class="summary-row">
+                    <span>Total Item:</span>
+                    <strong id="totalItem">0 pcs</strong>
+                </div>
+                <div class="summary-row total-price">
+                    <span>Total Belanja:</span>
+                    <strong id="totalBelanja">Rp 0</strong>
+                </div>
+
+                <form id="formCheckout" class="checkout-form" novalidate>
+                    <div class="form-group">
+                        <label for="uangBayar">Uang Tunai Diterima (Rp):</label>
+                        <input type="number" id="uangBayar" placeholder="Masukkan nominal bayar..." required>
+                    </div>
+                    <div class="summary-row">
+                        <span>Kembalian:</span>
+                        <strong id="uangKembalian" class="text-success">Rp 0</strong>
+                    </div>
+                    <small id="checkoutError" class="error-msg"></small>
+                    <div class="action-buttons">
+                        <button type="button" id="btnResetCart" class="btn btn-outline">Reset</button>
+                        <button type="submit" class="btn btn-success">Proses & Potong Stok</button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aplikasi Pengelolaan Toko Sembako - Individual Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

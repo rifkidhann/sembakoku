@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Stok - Sembako Jaya POS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <h1>Sembako<span>Ku</span></h1>
+                <p>Sistem Kasir & Inventori</p>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Kasir</a></li>
+                    <li><a href="stok.html" class="active">Kelola Stok</a></li>
+                    <li><a href="riwayat.html">Riwayat Transaksi</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="section-header">
+                <div>
+                    <h2>Inventori & Cek Stok Sembako</h2>
+                    <p class="subtitle">Stok otomatis berkurang sesuai transaksi di halaman Kasir.</p>
+                </div>
+                <button id="btnResetStok" class="btn btn-warning">Reset Semua Stok ke 100 pcs</button>
+            </div>
+
+            <!-- Form Restock Barang dengan Validasi -->
+            <form id="formRestock" class="restock-bar" novalidate>
+                <select id="restockSelect" required>
+                    <option value="">-- Pilih Barang untuk Tambah Stok --</option>
+                </select>
+                <input type="number" id="restockQty" placeholder="Jumlah stok masuk (pcs)" min="1" required>
+                <button type="submit" class="btn btn-primary">+ Tambah Stok</button>
+                <span id="restockMsg" class="error-msg"></span>
+            </form>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Produk Sembako</th>
+                            <th>Satuan</th>
+                            <th>Harga Satuan</th>
+                            <th>Sisa Stok</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelStokBody">
+                        <!-- Dirender oleh JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aplikasi Pengelolaan Toko Sembako - Individual Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

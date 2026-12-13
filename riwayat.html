@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Transaksi - Sembako Jaya POS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <h1>Sembako<span>Ku</span></h1>
+                <p>Sistem Kasir & Inventori</p>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Kasir</a></li>
+                    <li><a href="stok.html">Kelola Stok</a></li>
+                    <li><a href="riwayat.html" class="active">Riwayat Transaksi</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Ringkasan Omzet -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Transaksi</span>
+                <h3 id="statJumlahTrx">0</h3>
+            </article>
+            <article class="stat-card">
+                <span>Total Barang Terjual</span>
+                <h3 id="statBarangTerjual">0 pcs</h3>
+            </article>
+            <article class="stat-card highlight">
+                <span>Total Pendapatan (Omzet)</span>
+                <h3 id="statTotalOmzet">Rp 0</h3>
+            </article>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Catatan Transaksi Penjualan</h2>
+                <div class="header-actions">
+                    <input type="text" id="searchRiwayat" placeholder="Cari ID atau nama barang...">
+                    <button id="btnHapusRiwayat" class="btn btn-danger">Hapus Riwayat</button>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID Transaksi</th>
+                            <th>Waktu</th>
+                            <th>Rincian Barang</th>
+                            <th>Total Qty</th>
+                            <th>Total Belanja</th>
+                            <th>Tunai / Kembali</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelRiwayatBody">
+                        <!-- Dirender oleh JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aplikasi Pengelolaan Toko Sembako - Individual Project</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
